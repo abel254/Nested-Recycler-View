@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.muema.nestedrecyclerview.R
 import com.muema.nestedrecyclerview.models.ParentDataClass
 
-class ParentAdapter(val parentList: List<ParentDataClass>) : RecyclerView.Adapter<ParentAdapter.ViewHolder>() {
+class ParentAdapter(var parentList: List<ParentDataClass>) : RecyclerView.Adapter<ParentAdapter.ViewHolder>() {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -18,6 +18,14 @@ class ParentAdapter(val parentList: List<ParentDataClass>) : RecyclerView.Adapte
         val itemView = LayoutInflater.from(parent.context).inflate(R.layout.parent_item, parent, false)
         return ParentAdapter.ViewHolder(itemView)
     }
+
+// SearchView function used in MainActivity
+    fun onApplySearch(parentList: List<ParentDataClass>){
+
+        this.parentList = parentList
+        notifyDataSetChanged()
+    }
+
 
     override fun onBindViewHolder(
         holder: ViewHolder,
